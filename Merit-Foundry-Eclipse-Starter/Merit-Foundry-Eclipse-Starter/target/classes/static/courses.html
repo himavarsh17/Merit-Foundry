@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Courses | Merit Foundry</title>
+    <link rel="stylesheet" href="css/courses.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <img src="images/mf-logo-emblem.webp" alt="Merit Foundry">
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="courses.html" class="active">Explore courses</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="login.html" class="login-btn">Log in</a>
+        <a href="register.html" class="started-btn">Get started →</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- PAGE HERO -->
+<section class="course-hero">
+    <div class="hero-content">
+        <span class="eyebrow">FIND YOUR LEARNING PATH</span>
+        <h1>Explore our <span>courses.</span></h1>
+        <p>
+            Discover programs designed to help you learn,
+            practice and progress.
+        </p>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text" id="courseSearch"
+                placeholder="Search courses, skills or technologies..."
+                oninput="filterCourses()">
+            <button onclick="filterCourses()">Search</button>
+        </div>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="decoration-circle">✦</div>
+        <div class="decoration-text">
+            <strong>Learn. Practice. Achieve.</strong>
+            <small>Your next opportunity starts here.</small>
+        </div>
+    </div>
+</section>
+
+<!-- COURSE CATALOG -->
+<main class="catalog-section">
+
+    <div class="catalog-heading">
+        <div>
+            <span class="section-label">COURSE CATALOG</span>
+            <h2>Learning opportunities</h2>
+            <p>Choose a program that matches your ambitions.</p>
+        </div>
+
+        <span class="course-count" id="courseCount">6 Courses</span>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-area">
+        <div class="filter-title">Categories</div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all"
+                onclick="selectCategory('all', this)">All courses</button>
+
+            <button class="filter-btn" data-category="development"
+                onclick="selectCategory('development', this)">Development</button>
+
+            <button class="filter-btn" data-category="ai"
+                onclick="selectCategory('ai', this)">AI & ML</button>
+
+            <button class="filter-btn" data-category="data"
+                onclick="selectCategory('data', this)">Data Science</button>
+
+            <button class="filter-btn" data-category="design"
+                onclick="selectCategory('design', this)">Design</button>
+
+            <button class="filter-btn" data-category="cloud"
+                onclick="selectCategory('cloud', this)">Cloud & DevOps</button>
+        </div>
+    </div>
+
+    <!-- COURSE CARDS -->
+    <div class="course-grid" id="courseGrid">
+
+        <article class="course-card"
+            data-category="development"
+            data-search="java full stack development java spring boot mysql html css javascript backend">
+
+            <div class="course-image java">
+                <span class="course-tag">POPULAR</span>
+                <div class="course-image-content">
+                    <small>MASTER THE FUNDAMENTALS</small>
+                    <h2>JAVA</h2>
+                    <span>Full Stack Development</span>
+                    <div class="tech-symbol">{ }</div>
+                </div>
+            </div>
+
+            <div class="course-details">
+                <span class="category-label">DEVELOPMENT</span>
+                <h3>Java Full Stack Development</h3>
+                <p>Learn Java programming, Spring Boot, databases and modern web development.</p>
+
+                <div class="course-skills">
+                    <span>Java</span>
+                    <span>Spring Boot</span>
+                    <span>SQL</span>
+                </div>
+
+                <div class="course-information">
+                    <span>◷ Flexible duration</span>
+                    <span>⌨ Coding exercises</span>
+                </div>
+
+                <button class="course-action"
+                    onclick="openPlan('Java Full Stack Development')">
+                    Explore enrollment plans →
+                </button>
+            </div>
+        </article>
+
+        <article class="course-card"
+            data-category="ai"
+            data-search="artificial intelligence machine learning python deep learning neural networks">
+
+            <div class="course-image ai">
+                <span class="course-tag">TRENDING</span>
+                <div class="course-image-content">
+                    <small>BUILD INTELLIGENT SYSTEMS</small>
+                    <h2>AI + ML</h2>
+                    <span>Artificial Intelligence</span>
+                    <div class="tech-symbol">✧</div>
+                </div>
+            </div>
+
+            <div class="course-details">
+                <span class="category-label">ARTIFICIAL INTELLIGENCE</span>
+                <h3>AI & Machine Learning</h3>
+                <p>Explore machine learning, deep learning and intelligent applications.</p>
+
+                <div class="course-skills">
+                    <span>Python</span>
+                    <span>ML</span>
+                    <span>Deep Learning</span>
+                </div>
+
+                <div class="course-information">
+                    <span>◷ Flexible duration</span>
+                    <span>⌨ Practical projects</span>
+                </div>
+
+                <button class="course-action"
+                    onclick="openPlan('AI & Machine Learning')">
+                    Explore enrollment plans →
+                </button>
+            </div>
+        </article>
+
+        <article class="course-card"
+            data-category="development"
+            data-search="frontend web development html css javascript react responsive websites">
+
+            <div class="course-image web">
+                <span class="course-tag">BEGINNER FRIENDLY</span>
+                <div class="course-image-content">
+                    <small>CREATE MODERN WEBSITES</small>
+                    <h2>WEB DEV</h2>
+                    <span>Frontend Development</span>
+                    <div class="tech-symbol">&lt;/&gt;</div>
+                </div>
+            </div>
+
+            <div class="course-details">
+                <span class="category-label">DEVELOPMENT</span>
+                <h3>Frontend Development</h3>
+                <p>Build attractive and responsive websites using modern technologies.</p>
+
+                <div class="course-skills">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="course-information">
+                    <span>◷ Flexible duration</span>
+                    <span>⌨ Practical projects</span>
+                </div>
+
+                <button class="course-action"
+                    onclick="openPlan('Frontend Development')">
+                    Explore enrollment plans →
+                </button>
+            </div>
+        </article>
+
+        <article class="course-card"
+            data-category="data"
+            data-search="data science analytics python pandas numpy statistics visualization">
+
+            <div class="course-image data">
+                <span class="course-tag">CAREER SKILLS</span>
+                <div class="course-image-content">
+                    <small>TURN DATA INTO INSIGHTS</small>
+                    <h2>DATA</h2>
+                    <span>Data Science & Analytics</span>
+                    <div class="tech-symbol">▥</div>
+                </div>
+            </div>
+
+            <div class="course-details">
+                <span class="category-label">DATA SCIENCE</span>
+                <h3>Data Science & Analytics</h3>
+                <p>Learn data analysis, visualization and techniques for meaningful insights.</p>
+
+                <div class="course-skills">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>Analytics</span>
+                </div>
+
+                <div class="course-information">
+                    <span>◷ Flexible duration</span>
+                    <span>⌨ Data projects</span>
+                </div>
+
+                <button class="course-action"
+                    onclick="openPlan('Data Science & Analytics')">
+                    Explore enrollment plans →
+                </button>
+            </div>
+        </article>
+
+        <article class="course-card"
+            data-category="cloud"
+            data-search="cloud devops aws azure docker kubernetes ci cd deployment">
+
+            <div class="course-image cloud">
+                <span class="course-tag">TECHNOLOGY</span>
+                <div class="course-image-content">
+                    <small>BUILD AND DEPLOY</small>
+                    <h2>CLOUD</h2>
+                    <span>Cloud & DevOps</span>
+                    <div class="tech-symbol">☁</div>
+                </div>
+            </div>
+
+            <div class="course-details">
+                <span class="category-label">CLOUD & DEVOPS</span>
+                <h3>Cloud & DevOps Engineering</h3>
+                <p>Understand cloud platforms, automation and modern deployment practices.</p>
+
+                <div class="course-skills">
+                    <span>AWS</span>
+                    <span>Docker</span>
+                    <span>Git</span>
+                </div>
+
+                <div class="course-information">
+                    <span>◷ Flexible duration</span>
+                    <span>⌨ Practical labs</span>
+                </div>
+
+                <button class="course-action"
+                    onclick="openPlan('Cloud & DevOps Engineering')">
+                    Explore enrollment plans →
+                </button>
+            </div>
+        </article>
+
+        <article class="course-card"
+            data-category="design"
+            data-search="ui ux design figma prototyping user experience interface design">
+
+            <div class="course-image design">
+                <span class="course-tag">CREATIVE SKILLS</span>
+                <div class="course-image-content">
+                    <small>DESIGN BETTER EXPERIENCES</small>
+                    <h2>UI / UX</h2>
+                    <span>Design Fundamentals</span>
+                    <div class="tech-symbol">◈</div>
+                </div>
+            </div>
+
+            <div class="course-details">
+                <span class="category-label">DESIGN</span>
+                <h3>UI/UX Design</h3>
+                <p>Learn interface design, wireframing and user experience principles.</p>
+
+                <div class="course-skills">
+                    <span>Figma</span>
+                    <span>UI Design</span>
+                    <span>UX</span>
+                </div>
+
+                <div class="course-information">
+                    <span>◷ Flexible duration</span>
+                    <span>✎ Design projects</span>
+                </div>
+
+                <button class="course-action"
+                    onclick="openPlan('UI/UX Design')">
+                    Explore enrollment plans →
+                </button>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <div>⌕</div>
+        <h3>No courses found</h3>
+        <p>Try another search term or choose a different category.</p>
+        <button onclick="resetFilters()">Clear filters</button>
+    </div>
+
+</main>
+
+<!-- DURATION MODAL -->
+<div class="modal-overlay" id="planModal">
+    <div class="plan-modal">
+        <button class="close-modal" onclick="closePlan()">×</button>
+
+        <span class="section-label">CHOOSE YOUR LEARNING JOURNEY</span>
+        <h2 id="selectedCourse">Course name</h2>
+        <p>Select the duration that best suits your learning goals.</p>
+
+        <div class="duration-options">
+            <button onclick="selectDuration(4, this)">4 Months</button>
+            <button onclick="selectDuration(8, this)">8 Months</button>
+            <button onclick="selectDuration(12, this)">12 Months</button>
+            <button onclick="selectDuration(16, this)">16 Months</button>
+        </div>
+
+        <div class="plan-note">
+            <strong>Flexible learning plans</strong>
+            <p>Course fees will be displayed here once the administrator configures the pricing.</p>
+        </div>
+
+        <button class="modal-action" onclick="continueEnrollment()">
+            Continue →
+        </button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-main">
+        <div class="footer-brand">
+            <img src="images/mf-logo-emblem.webp" alt="Merit Foundry">
+            <p>Where Potential Becomes Achievement.</p>
+            <p>Learn with purpose. Grow with confidence.</p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="index.html">Home</a>
+            <a href="courses.html">All Courses</a>
+            <a href="index.html#about">About Us</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Account</h4>
+            <a href="login.html">Student Login</a>
+            <a href="register.html">Create Account</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Learning</h4>
+            <p>Learn, practice and achieve with Merit Foundry.</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Merit Foundry. All rights reserved.</p>
+        <p>Where Potential Becomes Achievement.</p>
+    </div>
+</footer>
+
+<script src="js/courses.js"></script>
+
+</body>
+</html>
